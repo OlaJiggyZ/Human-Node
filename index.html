@@ -2241,6 +2241,20 @@ main [data-page="os1"] .st-cta .actions a.btn.line:hover { border-color: #fff !i
   -webkit-mask-size:100% 100%; mask-size:100% 100%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
   mix-blend-mode: soft-light; opacity:.7; }
 @media (max-width:760px) { .hero-art::after { background-size: 120px 120px; opacity:.55; } }
+
+/* Mobile hero: fill the first screen, big landscape anchored to the bottom */
+@media (max-width: 900px) {
+  .hm-hero { min-height: calc(100svh - 61px) !important; display:block !important; position:relative; overflow:hidden; padding-top: 56px !important; padding-bottom: 58vw !important; box-sizing:border-box; }
+  .hm-hero .hm-grid { position: static !important; }
+  .hero-art { position:absolute !important; left:50% !important; right:auto !important; top:auto !important; bottom:-30vw !important; width: 300vw !important; max-width:none !important; margin:0 !important; transform: translateX(-50%) !important; animation: heroRiseM 1.4s cubic-bezier(.2,.7,.2,1) .1s forwards !important; }
+  @keyframes heroRiseM { from { opacity:0; transform: translate(-46%, 20px); } to { opacity:1; transform: translate(-46%, 0); } }
+}
+@media (max-width: 900px) and (min-width: 561px) { .hero-art { width: 210vw !important; bottom:-21vw !important; } .hm-hero { padding-bottom: 42vw !important; } }
+@media (max-width: 560px) {
+  .hero-art { width: 430vw !important; bottom: -36vw !important; }
+  @keyframes heroRiseM { from { opacity:0; transform: translate(-44%, 20px); } to { opacity:1; transform: translate(-44%, 0); } }
+  .hm-hero { padding-bottom: 92vw !important; }
+}
 </style>
 </head>
 <body>
