@@ -1,30 +1,19 @@
 # humannode.io
 
-One Vercel project: the site and the Exposure Check engine.
+One Vercel project: the site and the exposure check. No build step.
 
-- `index.html`: the site. Hash routes `#exposure-check`, `#exposure-audit`, `#ai-audit`, `#os1`, `#pricing`, `#contact`.
-- `package.json`: marks the project as ES modules (no build step).
-- `api/check.js`: the Exposure Check engine (Vercel Function, Node.js runtime). The Exposure Check tab posts to `/api/check`.
+- `index.html`: the whole site. Pages open by address: `#research`, `#services`, `#pricing`, `#partners`, `#about`, `#check`, `#contact`, `#incident`, `#privacy`, `#terms`. Old addresses such as `#exposure-check`, `#sweep` and `/threat-matrix` still open the right page.
+- `api/check.js`: the exposure check (version 3). The page posts to `/api/check`.
+- `api/contact.js`: sends contact requests by email. The current contact page does not use it.
+- `threat-matrix-2026.pdf`: kept so existing links still work.
 
-## Deploy (GitHub + Vercel)
-1. Create a GitHub repo (e.g. `humannode-site`) and push these files to `main`.
-2. Vercel → Add New → Project → import the repo. Framework preset: **Other**. No build command. Output directory: root.
-3. Vercel → Project → Settings → Environment Variables: add `PERPLEXITY_API_KEY` (Production and Preview). Redeploy.
-4. Settings → Domains: add `humannode.io` and `www.humannode.io` (redirect `www` to the apex). Add the DNS records Vercel shows.
-5. Run one check on the live site.
+## Settings in Vercel
+- `PERPLEXITY_API_KEY`: needed for the web search part of the check. Set it for Production and Preview.
+- `ALLOWED_ORIGINS`: only if the domain changes (comma-separated).
+- Add a Vercel Firewall rate limit on `/api/check`. The built-in limit is best effort only.
 
-## Exposure Check engine
-Evidence, in order of weight: public DNS records for the domain (DMARC, SPF, MX), cited public web facts
-(Perplexity; any fact without a matching citation is dropped), and 2026 sector incidents from the Human Node
-breach log (curated in `api/check.js`, each with a source). Ratings are rules-based. Thin evidence returns
-"Insufficient evidence", never a score. To update sector incidents, edit `SECTOR_INTEL` in `api/check.js`.
+## How the exposure check decides
+A headline appears only when code has proved it. Web findings need an exact quote. The code opens the source page and drops the finding unless the quote is there, the page is about that organisation, and the quote supports the headline. Ratings follow fixed rules. People are described by role, never by name. To update sector incidents, edit `SECTOR_INTEL`.
 
-- Accepts requests only from `https://humannode.io`, `https://www.humannode.io` and the current preview URL.
-  Override with `ALLOWED_ORIGINS` (comma-separated) if the domain changes.
-- 5 checks per IP per 10 minutes, per instance. Add a Vercel Firewall rate-limit rule on `/api/check` for a hard limit.
-
-## Before launch
-- Registered company name, number and address in the footer.
-- Privacy notice.
-- Firewall rate limit on `/api/check`.
-- Retire the old `check.humannode.io` DNS record and archived project.
+## Still to add
+- Registered company name, number and address, in the privacy notice and website terms.
