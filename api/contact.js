@@ -2,12 +2,13 @@
 // Env: RESEND_API_KEY (required), CONTACT_TO (required: the inbox that receives requests),
 //      CONTACT_FROM (optional; default "Human Node <onboarding@resend.dev>", which can only deliver
 //      to the Resend account owner's own address until humannode.io is verified in Resend).
-// Not configured -> 503, and the page tells the visitor to call instead. Nothing is stored.
+// Not configured -> 503, and the page writes an email for the visitor to send instead. Nothing is stored.
 
 function allowedOrigins() {
   const list = (process.env.ALLOWED_ORIGINS || "https://humannode.io,https://www.humannode.io")
     .split(",").map((s) => s.trim()).filter(Boolean);
-  if (process.env.VERCEL_URL) list.push(`https://${process.env.VERCEL_URL}`);
+  // This deployment, its branch preview and the project address on vercel.app.
+  ["VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL"].forEach((k) => { if (process.env[k]) list.push(`https://${process.env[k]}`); });
   return list;
 }
 const WINDOW_MS = 10 * 60 * 1000, MAX_PER_WINDOW = 3, hits = new Map();

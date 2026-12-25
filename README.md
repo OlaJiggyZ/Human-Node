@@ -2,13 +2,15 @@
 
 One Vercel project: the site and the exposure check. No build step.
 
-- `index.html`: the whole site. Pages open by address: `#research`, `#services`, `#pricing`, `#partners`, `#about`, `#check`, `#contact`, `#incident`, `#privacy`, `#terms`. Old addresses such as `#exposure-check`, `#sweep` and `/threat-matrix` still open the right page.
+- `index.html`: the whole site. Pages open by address: `#research`, `#services`, `#pricing`, `#sample`, `#partners`, `#about`, `#check`, `#contact`, `#incident`, `#ready`, `#privacy`, `#terms`. Old addresses such as `#exposure-check`, `#sweep` and `/threat-matrix` still open the right page. The free outage guide also has its own address, `/ready`.
 - `api/check.js`: the exposure check (version 3). The page posts to `/api/check`.
-- `api/contact.js`: sends contact requests by email. The current contact page does not use it.
+- `api/contact.js`: sends each contact request to your inbox through Resend. If it is not set up, the page writes an email for the visitor to send instead.
 - `threat-matrix-2026.pdf`: kept so existing links still work.
 
 ## Settings in Vercel
 - `PERPLEXITY_API_KEY`: needed for the web search part of the check. Set it for Production and Preview.
+- `RESEND_API_KEY` and `CONTACT_TO`: needed for the contact form. `CONTACT_TO` is the inbox that receives requests.
+- `CONTACT_FROM`: for example `Human Node <website@humannode.io>`, once humannode.io is verified in Resend.
 - `ALLOWED_ORIGINS`: only if the domain changes (comma-separated).
 - Add a Vercel Firewall rate limit on `/api/check`. The built-in limit is best effort only.
 

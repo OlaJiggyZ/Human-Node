@@ -41,6 +41,10 @@
     {
       "source": "/threat-matrix",
       "destination": "/index.html"
+    },
+    {
+      "source": "/ready",
+      "destination": "/index.html"
     }
   ]
 }
